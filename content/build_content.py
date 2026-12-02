@@ -201,25 +201,30 @@ SHORT = {
 """,
     5: f"""
 <h2 class="title">Repo nhóm: tên và 7 file</h2>
-<pre class="code code--wrap code--one">K5-Track1-Day19-TenNhom      <span class="c"># ví dụ: K5-Track1-Day19-SaoMai</span></pre>
+<pre class="code code--wrap">K5-Track1-Day19-<b>TenNhom</b>
+<span class="c"># nhóm "Sao Mai" → K5-Track1-Day19-SaoMai</span></pre>
 <div class="grid grid-2">
+  <section class="panel">
+    <h3>Đặt tên thế nào</h3>
+    <ul class="plain">
+      <li><code>K5-Track1-Day19-</code>: giữ nguyên, kể cả khi bài gộp Day 18–19.</li>
+      <li><code>TenNhom</code>: tên nhóm ghi ở dòng <b>Tên nhóm</b> đầu bài lab (dùng tiếp tên nhóm ngày 17).</li>
+      <li>Không dấu, không khoảng trắng, viết hoa chữ đầu mỗi từ.</li>
+      <li>Cả nhóm một repo; ba người nộp cùng một link.</li>
+    </ul>
+  </section>
   <section class="panel">
     <h3>7 file bắt buộc</h3>
     <ul class="plain">
       <li><code>TEAM.md</code> · <code>README.md</code> (6 mục)</li>
-      <li><code>three-option-design-sheet.md</code></li>
-      <li><code>prototype-link.md</code></li>
+      <li><code>three-option-design-sheet.md</code> · <code>prototype-link.md</code></li>
       <li><code>prototype-feedback-MaHocVien.md</code> × 3</li>
       <li><code>group-feedback-synthesis.md</code> · <code>ai-support-log.md</code></li>
     </ul>
   </section>
-  <section class="anti"><h3>{ICONS["anti"]}Lỗi hay gặp</h3><ul>
-    <li>Tên repo có dấu, có khoảng trắng, hoặc ghi Day18.</li>
-    <li>Repo Private, link Figma/Docs chưa mở quyền xem.</li>
-    <li>Ghi tên thật, số điện thoại của tester vào repo Public.</li>
-  </ul></section>
 </div>
-""",
+"""
+,
     6: short_cp(
         "Chặng 1 · Khoá giả thuyết",
         "09:00–09:15 · cả nhóm · ghi vào <code>three-option-design-sheet.md</code>",
@@ -540,7 +545,7 @@ slide(
   <section class="panel">
     <h3>Tên repo</h3>
 <pre class="code code--wrap">K5-Track1-Day19-TenNhom</pre>
-    <p>Không dấu, không cách. Ví dụ <code>K5-Track1-Day19-SaoMai</code>. Bài gộp ngày 18–19 nhưng tên vẫn là <code>Day19</code>.</p>
+    <p><code>TenNhom</code> là tên nhóm ghi ở dòng <b>Tên nhóm</b> đầu bài lab (dùng tiếp tên nhóm từ ngày 17), viết không dấu, không khoảng trắng. Ví dụ nhóm “Sao Mai” → <code>K5-Track1-Day19-SaoMai</code>. Bài gộp ngày 18–19 nhưng tên vẫn là <code>Day19</code>.</p>
     <ol class="plain">
       <li>Một người tạo repo Public, bật README.</li>
       <li><b>Settings → Collaborators</b>: mời hai bạn còn lại.</li>
