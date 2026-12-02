@@ -35,18 +35,29 @@ type SlideData = {
 }
 
 const rawSlideData = rawSlides as SlideData[]
-// Rail follows the six lab stages. Stage 6 has two timed parts (testing 60', synthesis 20'),
-// so the rail has seven nodes; CP_ID shows the stage number the class sees.
-const CP_LIST = ['1', '2', '3', '4', '5', '6', '7'] as const
-const CP_ID: Record<string, string> = { '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6a', '7': '6b' }
+// Rail follows the six lab stages over two sessions (11:00–13:00 on Day 18 and Day 19).
+// Stage 4 is split across the two days and stage 6 has two timed parts, so the rail has eight
+// nodes; CP_ID shows the stage label the class sees.
+const CP_LIST = ['1', '2', '3', '4', '5', '6', '7', '8'] as const
+const CP_ID: Record<string, string> = {
+  '1': '1',
+  '2': '2',
+  '3': '3',
+  '4': '4a',
+  '5': '4b',
+  '6': '5',
+  '7': '6a',
+  '8': '6b',
+}
 const CP_NAMES: Record<string, string> = {
   '1': 'Giả thuyết',
   '2': '3 Options',
   '3': 'Design pass',
-  '4': 'Prototype',
-  '5': 'Kịch bản',
-  '6': 'Thử A/B/C',
-  '7': 'Next Change',
+  '4': 'Dựng · N18',
+  '5': 'Hoàn thiện · N19',
+  '6': 'Kịch bản',
+  '7': 'Thử A/B/C',
+  '8': 'Next Change',
 }
 
 function formatTime(totalSec: number) {
@@ -333,7 +344,7 @@ export default function App() {
   const activeCp = current?.activeCp
   const completedThrough = useMemo(() => {
     if (current?.completedThrough != null) return current.completedThrough
-    if (index >= total - 2) return 7
+    if (index >= total - 2) return 8
     if (activeCp != null) return Math.max(0, Number(activeCp) - 1)
     return null
   }, [activeCp, current, index, total])
@@ -394,9 +405,9 @@ export default function App() {
           })}
         </nav>
 
-        <span className="session-switch" title="Chỉ có lớp sáng">
+        <span className="session-switch" title="Hai buổi lab, 11:00–13:00 ngày 18 và ngày 19">
           <span className="session-name">{SESSION_LABEL}</span>
-          <span className="session-how">09:00–13:00</span>
+          <span className="session-how">11:00–13:00</span>
         </span>
 
         <div className={timerClass} role="timer" aria-live="off">

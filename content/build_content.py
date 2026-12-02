@@ -11,7 +11,8 @@ Facts come from the course export ai20k-cohort-5-l34-t1 (2026-12-02):
 - Day 18 slides "Design the Experiment", "Human-centered AI Design"; Day 19 slide "Prototype Interview".
 Runbook for students: AICodelabs content/codelabs/day18-19-track1-prototype-interview.md.
 
-Morning class only: 09:00 to 13:00. Slide times are written in that clock time.
+Two lab sessions, 11:00 to 13:00 on Day 18 and on Day 19 (2 × 120 = 240 minutes, the brief's six stages).
+Stages 1–3 and the first 55 minutes of stage 4 run on Day 18; the rest of stage 4, stage 5 and stage 6 on Day 19.
 
 Run from the repo root:  python3 -I content/build_content.py
 """
@@ -32,7 +33,7 @@ def slide(title, html, notes, cp=None, minutes=None, label=None, done=None):
         "index": i,
         "title": title,
         "html": short.strip() if short else full,
-        "detail": full if short else None,
+        "detail": full if short and short.strip() != full else None,
         "notes": notes.strip(),
         "activeCp": cp,
         "timerMin": minutes,
@@ -105,20 +106,27 @@ def short_cp(title, when, steps, done_when, tpl=None, pitfalls=(), label="Qua c�
 # Writing rules (same as Day 13/14): one sentence = one idea, instructions start with the verb,
 # talk to the student. File names and the repo name stay exactly as in the brief.
 
-_TL = [
-    ("09:00", "1", "Giả thuyết", 15, ""),
-    ("09:15", "2", "3 Options", 20, ""),
-    ("09:35", "3", "Design pass", 30, ""),
-    ("10:05", "4", "Dựng prototype", 80, "is-key"),
+_TL18 = [
+    ("11:00", "1", "Giả thuyết", 15, ""),
+    ("11:15", "2", "3 Options", 20, ""),
+    ("11:35", "3", "Design pass", 30, ""),
+    ("12:05", "4a", "Dựng prototype", 55, "is-key"),
+]
+_TL19 = [
+    ("11:00", "4b", "Hoàn thiện, thử chéo", 25, ""),
     ("11:25", "5", "Kịch bản", 15, ""),
     ("11:40", "6a", "Thử A/B/C", 60, "is-key"),
     ("12:40", "6b", "Next Change", 20, ""),
 ]
-assert sum(t[3] for t in _TL) == 240
-_timeline = "".join(
-    f'<li class="{c}" style="--m:{m}"><span class="tl-time">{t}</span><b>Chặng {cp}</b><span class="tl-name">{n}</span></li>'
-    for t, cp, n, m, c in _TL
-)
+assert sum(t[3] for t in _TL18) == 120 and sum(t[3] for t in _TL19) == 120
+
+
+def _timeline(rows):
+    return "".join(
+        f'<li class="{c}" style="--m:{m}"><span class="tl-time">{t}</span><b>Chặng {cp}</b><span class="tl-name">{n}</span></li>'
+        for t, cp, n, m, c in rows
+    )
+
 
 SHORT = {
     0: """
@@ -137,7 +145,7 @@ SHORT = {
   </figure>
 </div>
 <div class="facts">
-  <section><h2>Hình thức</h2><p>Nhóm 3 người · 240 phút trên lớp</p></section>
+  <section><h2>Hình thức</h2><p>Nhóm 3 người · 2 buổi × 120 phút</p></section>
   <section><h2>Nộp</h2><p>1 repo nhóm · mỗi người dán link</p></section>
   <section><h2>Hạn nộp</h2><p>{{DEADLINE}}</p></section>
   <section><h2>Phím</h2><p><kbd>←</kbd> <kbd>→</kbd> đổi slide · <kbd>D</kbd> chi tiết</p></section>
@@ -168,13 +176,17 @@ SHORT = {
 </div>
 """,
     2: f"""
-<h2 class="title">Lịch buổi lab · 09:00–13:00</h2>
-<ol class="timeline">{_timeline}</ol>
+<h2 class="title">Lịch lab: 2 buổi, 11:00–13:00</h2>
+<h3 class="sub">Ngày 18 · thiết kế và bắt đầu dựng</h3>
+<ol class="timeline">{_timeline(_TL18)}</ol>
+<h3 class="sub">Ngày 19 · hoàn thiện, thử với người thật, chốt</h3>
+<ol class="timeline">{_timeline(_TL19)}</ol>
 <div class="grid grid-2">
-  {goal("Chặng 1–3 cả nhóm cùng làm · Chặng 4 mỗi người một option · Chặng 6 mỗi người dẫn một phiên.", "Cách làm")}
-  {goal("11:40 tester phải có mặt. Hẹn lại người đã phỏng vấn ở ngày 17 ngay đầu buổi.", "Mốc cứng")}
+  {goal("Hết ngày 18: có Hypothesis, A/B/C, Decision Table và 3 prototype đang dựng trên chung context.", "13:00 ngày 18")}
+  {goal("11:40 ngày 19 tester phải có mặt. Hẹn lại người đã phỏng vấn ở ngày 17 ngay từ ngày 18.", "Mốc cứng")}
 </div>
-""",
+"""
+,
     3: """
 <h2 class="title">Chia vai trong nhóm</h2>
 <table class="data">
@@ -227,7 +239,7 @@ SHORT = {
 ,
     6: short_cp(
         "Chặng 1 · Khoá giả thuyết",
-        "09:00–09:15 · cả nhóm · ghi vào <code>three-option-design-sheet.md</code>",
+        "11:00–11:15 ngày 18 · cả nhóm · ghi vào <code>three-option-design-sheet.md</code>",
         [("Đọc to Insight Summary", "5 phút"), ("Chọn insight làm điểm tựa", None), ("Viết câu 5 thành tố", "10 phút", "key"), ("Ghi bằng chứng + ẩn số", None)],
         "Đủ 5 thành tố · ≥ 1 bằng chứng trích Insight Summary ngày 17 · 1 ẩn số buổi thử phải trả lời",
         tpl="""Khi [Situation], [User] gặp khó khi [Job]
@@ -238,7 +250,7 @@ bởi vì [Barrier], dẫn đến [Consequence].
     ),
     7: short_cp(
         "Chặng 2 · Ba Solution Options",
-        "09:15–09:35 · cả nhóm · mở lại Solution Parking Lot",
+        "11:15–11:35 ngày 18 · cả nhóm · mở lại Solution Parking Lot",
         [("Chọn 3 hướng", "Từ Parking Lot"), ("Đặt lên phổ tự trị", "Thấp · vừa · cao"), ("Comparison Contract", "70% giữ · 30% khác", "key"), ("Distance Check", "3 câu, không nói về UI")],
         "A/B/C cùng user, task, đích đến · khác rõ cơ chế hoặc cách chia quyền Người – AI",
         tpl="""GIỮ NGUYÊN  user · situation · task · outcome · data fixture
@@ -262,7 +274,7 @@ A khác B ở chỗ: ...   (không nhắc màu, bố cục, chữ)""",
 """,
     9: short_cp(
         "Chặng 3 · Human–AI Design pass",
-        "09:35–10:05 · cả nhóm · chỉ cho điểm tương tác then chốt",
+        "11:35–12:05 ngày 18 · cả nhóm · chỉ cho điểm tương tác then chốt",
         [("Expectation", "AI làm được, không làm được gì"), ("Role &amp; Agency", "Act · Ask · Don't Act", "key"), ("Evidence", "Dựa vào đâu, chắc tới đâu"), ("Control &amp; Recovery", "Edit · Undo · Stop · thoát")],
         "Cả 3 option rõ người làm gì, AI làm gì · mức tự chủ cân với chi phí khi sai · luôn có đường sửa hoặc quay lại",
         tpl="""Act        chắc chắn cao, sai ít hậu quả
@@ -271,10 +283,10 @@ Don't Act  tiền · pháp lý · sức khoẻ · cảm xúc""",
         pitfalls=("AI tự gửi, tự chuyển tiền mà không có nút dừng hay hoàn tác.", "Vẽ cả ứng dụng thay vì một khoảnh khắc."),
     ),
     10: short_cp(
-        "Chặng 4 · Dựng 3 micro-prototype",
-        "10:05–11:25 · 80 phút · mỗi người một option",
-        [("0–10'", "Chung context + data fixture"), ("10–55'", "TV1 A · TV2 B · TV3 C", "key"), ("55–65'", "Thêm Edit, Undo, evidence"), ("65–75'", "Đổi máy bấm thử chéo"), ("75–80'", "Thứ tự A/B/C, link, Reset")],
-        "Người ngoài nhóm tự mở link, tự làm cùng task qua A, B, C và quay về điểm đầu, không ai giải thích",
+        "Chặng 4a · Dựng 3 micro-prototype",
+        "12:05–13:00 ngày 18 · 55 phút · mỗi người một option",
+        [("0–10'", "Cả nhóm: chung context + data fixture + task"), ("10–55'", "TV1 dựng A · TV2 B · TV3 C", "key"), ("13:00", "Lưu link vào prototype-link.md")],
+        "Ba option chạy được từ cùng màn bối cảnh, cùng dữ liệu mẫu; link đã lưu trong repo",
         tpl="""Màn 1 · Common Context
        giống hệt ở A/B/C
 Màn 2 · Critical Interaction
@@ -282,12 +294,45 @@ Màn 2 · Critical Interaction
 Màn 3 · Result / Decision
        Duyệt · Sửa · Hoàn tác
 Được: Figma · HTML · giấy · canned output · Wizard of Oz""",
-        pitfalls=("Nối API thật, làm đăng nhập, làm full app.", "Lorem ipsum thay vì dữ liệu mẫu thật.", "Một option đẹp vượt trội lấn át hai cái kia."),
+        pitfalls=("Nối API thật, làm đăng nhập, làm full app.", "Lorem ipsum thay vì dữ liệu mẫu thật.", "Mỗi người tự làm context riêng."),
+        label="Hết ngày 18",
+    ),
+    11: f"""
+<h2 class="title">Hết ngày 18 → bắt đầu ngày 19</h2>
+<div class="grid grid-2">
+  <section class="panel">
+    <h3>13:00 ngày 18, repo nhóm đã có</h3>
+    <ul class="checklist">
+      <li>Hypothesis Problem 5 thành tố (Gate 1)</li>
+      <li>Option A/B/C, Contract, Distance Check (Gate 2)</li>
+      <li>Human–AI Decision Table (Gate 3)</li>
+      <li>3 prototype đang dựng, link trong <code>prototype-link.md</code></li>
+      <li>Tester ngày 17 đã hẹn <b>11:40 ngày 19</b></li>
+    </ul>
+  </section>
+  <section class="panel panel--do">
+    <h3>Ngày 19, 11:00–13:00</h3>
+    {flow(("11:00", "Hoàn thiện, thử chéo"), ("11:25", "Kịch bản"), ("11:40", "Thử A/B/C", "key"), ("12:40", "Next Change"))}
+    <p class="cp-ref">Nộp link repo trước {{{{DEADLINE}}}}.</p>
+  </section>
+</div>
+"""
+,
+    12: short_cp(
+        "Chặng 4b · Hoàn thiện và thử chéo",
+        "11:00–11:25 ngày 19 · 25 phút · phút 55–80 của Chặng 4",
+        [("55–65'", "Thêm Edit, Undo, evidence, cảnh báo"), ("65–75'", "Đổi máy bấm thử chéo", "key"), ("75–80'", "Thứ tự A/B/C, link công khai, Reset")],
+        "Người ngoài nhóm tự mở link, tự làm cùng task qua A, B, C và quay về điểm đầu, không ai giải thích",
+        tpl="""Thử chéo
+TV1 bấm B, C · TV2 bấm A, C · TV3 bấm A, B
+Test-ready = tự vận hành · chung điểm xuất phát
+  dữ liệu thật · thấy nút sửa · có Reset""",
+        pitfalls=("Không có đường sửa hay quay lại khi AI sai.", "Một option đẹp vượt trội lấn át hai cái kia.", "Link Figma chưa mở quyền xem."),
         label="Gate 4",
     ),
-    11: short_cp(
+    13: short_cp(
         "Chặng 5 · Chuẩn bị kịch bản thử",
-        "11:25–11:40 · mỗi người viết vào đầu file feedback của mình",
+        "11:25–11:40 ngày 19 · mỗi người viết vào đầu file feedback của mình",
         [("Context Question", "≤ 2 phút, 1 câu"), ("Outcome Task", "Chỉ đích, không chỉ đường", "key"), ("Thứ tự A/B/C", "Luân phiên giữa 3 phiên"), ("7 hành vi cần quan sát", None)],
         "Mỗi người có câu mở đầu, một task chung cho cả A/B/C và bảng 7 hành vi để ghi",
         tpl="""✕ "Bấm Help → chọn Hint → xem AI giải thích."
@@ -297,9 +342,9 @@ Quan sát: first action · do dự · đọc/bỏ evidence
         pitfalls=("Task kiểu cầm tay chỉ việc.", "Đổi task giữa các option."),
         label="Sẵn sàng khi",
     ),
-    12: short_cp(
+    14: short_cp(
         "Chặng 6a · Thử A/B/C với 3 người",
-        "11:40–12:40 · 3 phiên × 20 phút · có thể chạy song song",
+        "11:40–12:40 ngày 19 · 3 phiên × 20 phút · có thể chạy song song",
         [("0–2'", "Comfort + Context"), ("2–14'", "Tester tự làm A, B, C · reset mỗi lần", "key"), ("14–18'", "Hỏi so sánh"), ("18–20'", "Ghi Feedback Note")],
         "Mỗi người có <code>prototype-feedback-MaHocVien.md</code> ghi hành vi thật, tách 4 tầng",
         tpl="""1. "Bạn sẽ chọn A, B hay C? Vì sao?"
@@ -309,9 +354,9 @@ Bị hỏi cách hoạt động → "Theo bạn nó nên hoạt động thế n�
         pitfalls=("Facilitator cầm chuột, chỉ tay, giải thích icon.", "Lấp khoảng im lặng.", "Hỏi “Bạn có thích không?”."),
         label="Xong khi",
     ),
-    13: short_cp(
+    15: short_cp(
         "Chặng 6b · Tổng hợp và chốt Next Change",
-        "12:40–13:00 · cả nhóm · ghi vào <code>group-feedback-synthesis.md</code>",
+        "12:40–13:00 ngày 19 · cả nhóm · ghi vào <code>group-feedback-synthesis.md</code>",
         [("Đặt 3 note cạnh nhau", None), ("Tìm pattern / mâu thuẫn", "First action, breakdown, control"), ("Chốt đúng 1 Next Change", "Kèm dữ kiện", "key"), ("Ghi Still Unproven", None)],
         "3 Feedback Notes độc lập · pattern có lý do hành vi · 1 Next Change · 1 ẩn số còn mở",
         tpl="""OBSERVED        đã làm, đã nói (nguyên văn)
@@ -321,7 +366,7 @@ STILL UNPROVEN  chưa đủ dữ liệu""",
         pitfalls=("Chỉ đếm phiếu: “3 người chọn B”.", "Viết “người dùng hoàn toàn đồng ý”, “sẵn sàng ra thị trường”."),
         label="Gate 5",
     ),
-    14: """
+    16: """
 <h2 class="title">Năm cổng chấm bài</h2>
 <table class="data data--compact">
   <thead><tr><th>Cổng</th><th>Đạt</th><th>Chưa đạt</th></tr></thead>
@@ -334,7 +379,7 @@ STILL UNPROVEN  chưa đủ dữ liệu""",
   </tbody>
 </table>
 """,
-    15: """
+    17: """
 <h2 class="title">Dùng AI: được gì, cấm gì</h2>
 <div class="dodont">
   <section class="do">
@@ -357,7 +402,7 @@ STILL UNPROVEN  chưa đủ dữ liệu""",
 </div>
 <p class="note">Mọi lần dùng AI ghi vào <code>ai-support-log.md</code>: ai dùng · công cụ · mục đích · AI tạo ra gì · nhóm đã sửa / bác bỏ gì.</p>
 """,
-    16: """
+    18: """
 <h2 class="title">Trước khi nộp</h2>
 <div class="grid grid-2">
   <ul class="checklist">
@@ -402,7 +447,7 @@ slide(
   </figure>
 </div>
 <div class="facts">
-  <section><h2>Hình thức</h2><p>Nhóm 3 người, 240 phút trên lớp. Mỗi người phụ trách một option và dẫn một phiên thử.</p></section>
+  <section><h2>Hình thức</h2><p>Nhóm 3 người, 2 buổi lab 11:00–13:00 (ngày 18 và ngày 19). Mỗi người phụ trách một option và dẫn một phiên thử.</p></section>
   <section><h2>Nộp bài</h2><p>Một repo nhóm. Mỗi thành viên dán link repo vào Lab Submission ngày 19.</p></section>
   <section><h2>Hạn nộp</h2><p>{{DEADLINE}} (GMT+7).</p></section>
   <section><h2>Phím</h2><p><kbd>←</kbd> <kbd>→</kbd>: đổi slide. <kbd>D</kbd>: chi tiết. <kbd>N</kbd>: ghi chú.</p></section>
@@ -413,7 +458,7 @@ slide(
         "Hỏi lớp: “Ngày 17 các bạn đã biết người dùng đau ở đâu. Vậy đã biết cách giải nào hợp với họ chưa?”",
         "Nói: hôm nay không tìm vấn đề mới. Ta thử ba cách giải khác nhau với chính những người đã phỏng vấn.",
         "Kết quả mong đợi là một quyết định thiết kế tiếp theo, không phải câu “giải pháp đã được chứng minh”.",
-        "Nhắc ngay: ai chưa hẹn lại tester ngày 17 thì nhắn hẹn bây giờ, phiên thử bắt đầu 11:40.",
+        "Nhắc ngay: ai chưa hẹn lại tester ngày 17 thì nhắn hẹn bây giờ, phiên thử bắt đầu 11:40 ngày 19.",
     ),
 )
 
@@ -457,26 +502,27 @@ slide(
 slide(
     "Sáu chặng và mốc giờ",
     """
-<h2 class="title">Sáu chặng, 240 phút, lớp sáng 09:00–13:00</h2>
+<h2 class="title">Sáu chặng chia vào 2 buổi lab, 11:00–13:00 mỗi ngày</h2>
 <table class="data data--compact">
-  <thead><tr><th>Giờ</th><th>Chặng</th><th>Câu hỏi trung tâm</th><th>Đầu ra</th><th>Phút</th></tr></thead>
+  <thead><tr><th>Ngày</th><th>Giờ</th><th>Chặng</th><th>Câu hỏi trung tâm</th><th>Đầu ra</th><th>Phút</th></tr></thead>
   <tbody>
-    <tr><td class="num">09:00</td><td><b>1</b> Khoá giả thuyết</td><td>Tiếp tục kiểm chứng Hypothesis Problem nào?</td><td>Câu 5 thành tố + bằng chứng + ẩn số</td><td class="num">15</td></tr>
-    <tr><td class="num">09:15</td><td><b>2</b> Ba Solution Options</td><td>Ba cách giải nào chia vai Người – AI khác nhau?</td><td>A/B/C + Comparison Contract + Distance Check</td><td class="num">20</td></tr>
-    <tr><td class="num">09:35</td><td><b>3</b> Human–AI Design pass</td><td>Người dùng hiểu, kiểm soát, phục hồi ra sao khi AI sai?</td><td>Human–AI Decision Table</td><td class="num">30</td></tr>
-    <tr class="row-key"><td class="num">10:05</td><td><b>4</b> Dựng 3 micro-prototype</td><td>Tối thiểu cần dựng gì để thấy khác biệt?</td><td>3 prototype test-ready</td><td class="num">80</td></tr>
+    <tr><td rowspan="4"><b>18</b></td><td class="num">11:00</td><td><b>1</b> Khoá giả thuyết</td><td>Tiếp tục kiểm chứng Hypothesis Problem nào?</td><td>Câu 5 thành tố + bằng chứng + ẩn số</td><td class="num">15</td></tr>
+    <tr><td class="num">11:15</td><td><b>2</b> Ba Solution Options</td><td>Ba cách giải nào chia vai Người – AI khác nhau?</td><td>A/B/C + Comparison Contract + Distance Check</td><td class="num">20</td></tr>
+    <tr><td class="num">11:35</td><td><b>3</b> Human–AI Design pass</td><td>Người dùng hiểu, kiểm soát, phục hồi ra sao khi AI sai?</td><td>Human–AI Decision Table</td><td class="num">30</td></tr>
+    <tr class="row-key"><td class="num">12:05</td><td><b>4a</b> Dựng prototype (phút 0–55)</td><td>Tối thiểu cần dựng gì để thấy khác biệt?</td><td>Chung context + 3 option đang dựng</td><td class="num">55</td></tr>
+    <tr><td rowspan="4"><b>19</b></td><td class="num">11:00</td><td><b>4b</b> Hoàn thiện (phút 55–80)</td><td>Có sửa, hoàn tác, quay lại được chưa?</td><td>3 prototype test-ready</td><td class="num">25</td></tr>
     <tr><td class="num">11:25</td><td><b>5</b> Chuẩn bị thử</td><td>Bối cảnh, nhiệm vụ, hành vi cần quan sát?</td><td>Test Prompt + Observation Focus</td><td class="num">15</td></tr>
     <tr class="row-key"><td class="num">11:40</td><td><b>6a</b> Thử với 3 người</td><td>Họ thao tác ra sao, chọn gì, đánh đổi gì?</td><td>3 Feedback Notes</td><td class="num">60</td></tr>
     <tr><td class="num">12:40</td><td><b>6b</b> Tổng hợp</td><td>Pattern nào, đổi gì tiếp?</td><td>1 Group Next Change</td><td class="num">20</td></tr>
   </tbody>
 </table>
-<p class="note">Chỉ có lớp sáng. Hạn nộp link repo trên LMS: {{DEADLINE}}.</p>
+<p class="note">Mỗi ngày 120 phút lab, tổng 240 phút đúng như đề. Hạn nộp link repo trên LMS: {{DEADLINE}}.</p>
 """,
     notes(
         "Giờ trong buổi",
-        "Thời lượng lấy từ đề lab ngày 19: 15 + 20 + 30 + 80 + 15 + 80 = 240 phút. Chặng 6 gồm 60 phút thử và 20 phút tổng hợp.",
-        "Đề không có giờ nghỉ riêng: nhóm tự nghỉ ngắn trong Chặng 4 nếu cần.",
-        "Mốc cứng: 11:40 tester phải có mặt (trực tiếp hoặc online). Kiểm lúc 10:05, đầu Chặng 4.",
+        "Thời lượng lấy từ đề lab ngày 19: 15 + 20 + 30 + 80 + 15 + 80 = 240 phút, chia vào 2 buổi 120 phút. Chặng 4 (80 phút) cắt đôi: 55 phút cuối ngày 18, 25 phút đầu ngày 19, đúng chỗ đề chuyển từ dựng sang thêm Edit/Undo.",
+        "Chặng 6 gồm 60 phút thử và 20 phút tổng hợp, nằm trọn trong ngày 19.",
+                "Mốc cứng: 11:40 ngày 19 tester phải có mặt (trực tiếp hoặc online). Cuối ngày 18 nhắc từng nhóm xác nhận lịch với tester.",
         "Timer tự chạy khi mở slide chặng.",
     ),
 )
@@ -579,7 +625,7 @@ slide(
     "Chặng 1: Khoá giả thuyết",
     f"""
 <h2 class="title">Chặng 1: khoá giả thuyết từ Insight Summary</h2>
-{meta(when="09:00–09:15", who="Cả nhóm", write="<code>three-option-design-sheet.md</code>", out="Hypothesis Problem 5 thành tố")}
+{meta(when="11:00–11:15 ngày 18", who="Cả nhóm", write="<code>three-option-design-sheet.md</code>", out="Hypothesis Problem 5 thành tố")}
 <div class="cp-layout">
   <div class="stack">
 <pre class="code code--wrap">Khi [Situation — tình huống cụ thể],
@@ -620,7 +666,7 @@ slide(
     "Chặng 2: Ba Solution Options",
     f"""
 <h2 class="title">Chặng 2: ba Solution Options đối lập</h2>
-{meta(when="09:15–09:35", who="Cả nhóm", write="<code>three-option-design-sheet.md</code>", out="Option A/B/C + Comparison Contract + Distance Check")}
+{meta(when="11:15–11:35 ngày 18", who="Cả nhóm", write="<code>three-option-design-sheet.md</code>", out="Option A/B/C + Comparison Contract + Distance Check")}
 <div class="cp-layout">
   <div class="stack">
     <table class="data data--compact">
@@ -704,7 +750,7 @@ slide(
     "Chặng 3: Human–AI Design pass",
     f"""
 <h2 class="title">Chặng 3: Human–AI Decision Table cho điểm tương tác then chốt</h2>
-{meta(when="09:35–10:05", who="Cả nhóm", write="<code>three-option-design-sheet.md</code>", out="Bảng 4 trụ cột × 3 option")}
+{meta(when="11:35–12:05 ngày 18", who="Cả nhóm", write="<code>three-option-design-sheet.md</code>", out="Bảng 4 trụ cột × 3 option")}
 <table class="data data--compact">
   <thead><tr><th>Trụ cột</th><th>Câu hỏi cho từng option</th><th>Cách thể hiện trên giao diện</th></tr></thead>
   <tbody>
@@ -731,22 +777,78 @@ slide(
     label="Chặng 3 · Design pass",
 )
 
-# 10 ── Stage 4 ──────────────────────────────────────────────────────────
+# 10 ── Stage 4a (Day 18) ───────────────────────────────────────────────
 slide(
-    "Chặng 4: Dựng 3 micro-prototype",
+    "Chặng 4a: Dựng 3 micro-prototype (ngày 18)",
     f"""
-<h2 class="title">Chặng 4: ba micro-prototype sẵn sàng thử</h2>
-{meta(when="10:05–11:25", who="TV1 → A · TV2 → B · TV3 → C", write="<code>prototype-link.md</code>", out="3 prototype chung 70% bối cảnh")}
+<h2 class="title">Chặng 4a (ngày 18): dựng ba micro-prototype trên chung bối cảnh</h2>
+{meta(when="12:05–13:00 ngày 18 · phút 0–55 của Chặng 4", who="TV1 → A · TV2 → B · TV3 → C", write="<code>prototype-link.md</code>", out="3 option đang dựng, chung 70% bối cảnh")}
 <div class="cp-layout">
   <div class="stack">
     <table class="data data--compact">
-      <thead><tr><th>Phút</th><th>Ai</th><th>Việc</th></tr></thead>
+      <thead><tr><th>Phút</th><th>Giờ</th><th>Ai</th><th>Việc</th></tr></thead>
       <tbody>
-        <tr><td class="num">0–10</td><td>Cả nhóm</td><td>Chốt Common Context, Content Fixture, nhiệm vụ chung</td></tr>
-        <tr class="row-key"><td class="num">10–55</td><td>Từng người</td><td>Dựng option của mình bằng chung linh kiện và dữ liệu</td></tr>
-        <tr><td class="num">55–65</td><td>Từng người</td><td>Thêm Edit, Undo, evidence, cảnh báo độ bất định</td></tr>
-        <tr><td class="num">65–75</td><td>Đổi máy</td><td>TV1 thử B/C · TV2 thử A/C · TV3 thử A/B</td></tr>
-        <tr><td class="num">75–80</td><td>Cả nhóm</td><td>Chốt thứ tự A/B/C, link công khai, nút Reset</td></tr>
+        <tr><td class="num">0–10</td><td class="num">12:05</td><td>Cả nhóm</td><td>Chốt Common Context, Content Fixture, nhiệm vụ chung</td></tr>
+        <tr class="row-key"><td class="num">10–55</td><td class="num">12:15</td><td>Từng người</td><td>Dựng option của mình bằng chung linh kiện và dữ liệu</td></tr>
+      </tbody>
+    </table>
+    <section class="panel">
+      <h3>Ba màn cho mỗi option</h3>
+      <p><b>1 · Common Context</b>: giống hệt ở A/B/C. <b>2 · Critical Interaction</b>: điểm khác duy nhất. <b>3 · Result / User Decision</b>: duyệt, sửa, hoàn tác, thoát.</p>
+    </section>
+  </div>
+  <div class="stack">
+    {coach(
+        "Được dùng: Figma, Framer, HTML/CSS/JS, giấy, canned AI output, Wizard of Oz (không lên tiếng giải thích).",
+        "Chuẩn bị ít nhất một output AI chưa đúng hoặc chưa chắc để xem user sửa thế nào.",
+        "Trước 13:00: lưu link từng option vào <code>prototype-link.md</code> và push.",
+    )}
+    {anti(
+        "Nối API thật, chạy model, làm đăng nhập, onboarding, cài đặt, responsive.",
+        "Lorem ipsum thay vì dữ liệu mẫu đủ thật để ra quyết định.",
+        "Mỗi người tự làm màn bối cảnh và dữ liệu riêng.",
+    )}
+    {check("Ba option mở được từ cùng màn bối cảnh, cùng dữ liệu mẫu, cùng nhiệm vụ?")}
+  </div>
+</div>
+""",
+    notes(
+        "Việc của coach trong Chặng 4a",
+        "Phút 10 (12:15): đi một vòng, kiểm ba người có dùng chung màn bối cảnh và dữ liệu mẫu chưa.",
+        "12:50: nhắc lưu link vào repo và hẹn tester cho 11:40 ngày 19.",
+    ),
+    cp="4",
+    minutes=55,
+    label="Chặng 4a · Dựng",
+)
+
+# 11 ── Day break ────────────────────────────────────────────────────────
+slide(
+    "Hết ngày 18 → ngày 19",
+    SHORT[11],
+    notes(
+        "Cuối ngày 18 / đầu ngày 19",
+        "Cuối ngày 18: chiếu slide này, mỗi nhóm tự đánh dấu checklist bên trái.",
+        "Đầu ngày 19: mở lại slide này 1–2 phút, rồi sang Chặng 4b để timer chạy.",
+        "Đề không quy định làm thêm ngoài giờ giữa hai buổi. Nhóm có được hoàn thiện ở nhà hay không: theo thông báo của giảng viên.",
+    ),
+    done=4,
+)
+
+# 12 ── Stage 4b (Day 19) ───────────────────────────────────────────────
+slide(
+    "Chặng 4b: Hoàn thiện và thử chéo (ngày 19)",
+    f"""
+<h2 class="title">Chặng 4b (ngày 19): hoàn thiện điểm kiểm soát và thử chéo</h2>
+{meta(when="11:00–11:25 ngày 19 · phút 55–80 của Chặng 4", who="Từng người, rồi đổi máy", write="<code>prototype-link.md</code>", out="3 prototype test-ready")}
+<div class="cp-layout">
+  <div class="stack">
+    <table class="data data--compact">
+      <thead><tr><th>Phút</th><th>Giờ</th><th>Ai</th><th>Việc</th></tr></thead>
+      <tbody>
+        <tr><td class="num">55–65</td><td class="num">11:00</td><td>Từng người</td><td>Thêm Edit, Undo, evidence, cảnh báo độ bất định</td></tr>
+        <tr class="row-key"><td class="num">65–75</td><td class="num">11:10</td><td>Đổi máy</td><td>TV1 thử B/C · TV2 thử A/C · TV3 thử A/B</td></tr>
+        <tr><td class="num">75–80</td><td class="num">11:20</td><td>Cả nhóm</td><td>Chốt thứ tự A/B/C, link công khai, nút Reset</td></tr>
       </tbody>
     </table>
 <pre class="code code--wrap"><span class="c"># ghi chú cho facilitator, người thử không thấy</span>
@@ -757,37 +859,35 @@ Do not explain: ...</pre>
   </div>
   <div class="stack">
     {coach(
-        "Ba màn: Common Context → Critical Interaction → Result / User Decision.",
-        "Được dùng: Figma, Framer, HTML/CSS/JS, giấy, canned AI output, Wizard of Oz (không lên tiếng giải thích).",
-        "Chuẩn bị ít nhất một output AI chưa đúng hoặc chưa chắc để xem user sửa thế nào.",
+        "Test-ready: tự vận hành · chung điểm xuất phát · dữ liệu chân thực · thấy điểm phục hồi · có Reset.",
+        "Viết ghi chú facilitator cho từng option, để ngoài vùng người thử nhìn thấy.",
+        "Mở link ở cửa sổ ẩn danh để chắc người ngoài mở được.",
     )}
     {anti(
-        "Nối API thật, chạy model, làm đăng nhập, onboarding, cài đặt, responsive.",
-        "Lorem ipsum thay vì dữ liệu mẫu đủ thật để ra quyết định.",
+        "Không có nút sửa, hoàn tác hay quay lại khi AI sai.",
         "Một option trau chuốt vượt trội làm lu mờ hai option còn lại.",
+        "Link Figma/Docs chưa mở quyền xem.",
     )}
     {check("Gate 4 · Test-ready: người ngoài nhóm tự mở link, tự làm cùng task qua A, B, C và quay về điểm đầu mà không ai giải thích hay bấm hộ.")}
   </div>
 </div>
 """,
     notes(
-        "Việc của coach trong Chặng 4",
-        "Phút 10: đi một vòng, kiểm ba người có dùng chung màn bối cảnh và dữ liệu mẫu chưa.",
-        "Phút 65: nhắc đổi máy thử chéo. Nhóm nào bỏ bước này thường kẹt ở phiên thử.",
-        "Định nghĩa test-ready: tự vận hành · chung điểm xuất phát · dữ liệu chân thực · thấy điểm phục hồi · có Reset.",
-        "Kiểm lại: tester 11:40 đã xác nhận có mặt chưa.",
+        "Việc của coach trong Chặng 4b",
+        "11:10: nhắc đổi máy thử chéo. Nhóm nào bỏ bước này thường kẹt ở phiên thử.",
+        "Kiểm lại: tester 11:40 đã tới hoặc đã sẵn sàng online chưa.",
     ),
-    cp="4",
-    minutes=80,
-    label="Chặng 4 · Prototype",
+    cp="5",
+    minutes=25,
+    label="Chặng 4b · Hoàn thiện",
 )
 
-# 11 ── Stage 5 ──────────────────────────────────────────────────────────
+# 13 ── Stage 5 ──────────────────────────────────────────────────────────
 slide(
     "Chặng 5: Chuẩn bị kịch bản thử",
     f"""
 <h2 class="title">Chặng 5: câu mở đầu, nhiệm vụ và 7 hành vi cần quan sát</h2>
-{meta(when="11:25–11:40", who="Mỗi người", write="Đầu file <code>prototype-feedback-MaHocVien.md</code>", out="Context Question + Outcome Task")}
+{meta(when="11:25–11:40 ngày 19", who="Mỗi người", write="Đầu file <code>prototype-feedback-MaHocVien.md</code>", out="Context Question + Outcome Task")}
 <div class="cp-layout">
   <div class="stack">
 <pre class="code code--wrap">Context Question (≤ 2 phút):
@@ -826,17 +926,17 @@ Outcome Task (chỉ đích, không chỉ đường):
         "Relevant story tạo mindset; task tạo behavior. Hai bước liên tiếp, không phải hai lựa chọn.",
         "Problem interview (ngày 17): user kể, interviewer im để nghe. Prototype interview: user làm, interviewer im để quan sát.",
     ),
-    cp="5",
+    cp="6",
     minutes=15,
     label="Chặng 5 · Kịch bản",
 )
 
-# 12 ── Stage 6a ─────────────────────────────────────────────────────────
+# 14 ── Stage 6a ─────────────────────────────────────────────────────────
 slide(
     "Chặng 6a: Thử A/B/C với 3 người",
     f"""
 <h2 class="title">Chặng 6a: ba phiên thử, mỗi phiên 20 phút</h2>
-{meta(when="11:40–12:40", who="Mỗi người dẫn phiên với tester ngày 17 của mình", write="<code>prototype-feedback-MaHocVien.md</code>", out="3 Feedback Notes")}
+{meta(when="11:40–12:40 ngày 19", who="Mỗi người dẫn phiên với tester ngày 17 của mình", write="<code>prototype-feedback-MaHocVien.md</code>", out="3 Feedback Notes")}
 <div class="cp-layout">
   <div class="stack">
     <table class="data data--compact">
@@ -873,17 +973,17 @@ slide(
         "Độ tin cậy (slide ngày 19): việc đã xảy ra > lời nói tại chỗ > giải thích khi được hỏi > dự đoán về bản thân. Một hành động nặng hơn mười câu dự đoán.",
         "Tester vắng: báo giảng viên; không để AI hay bạn cùng nhóm đóng vai tester rồi ghi như người thật.",
     ),
-    cp="6",
+    cp="7",
     minutes=60,
     label="Chặng 6a · Thử A/B/C",
 )
 
-# 13 ── Stage 6b ─────────────────────────────────────────────────────────
+# 15 ── Stage 6b ─────────────────────────────────────────────────────────
 slide(
     "Chặng 6b: Tổng hợp và Next Change",
     f"""
 <h2 class="title">Chặng 6b: Group Feedback Synthesis, chốt một Next Change</h2>
-{meta(when="12:40–13:00", who="Cả nhóm", write="<code>group-feedback-synthesis.md</code>", out="1 Next Change + Still Unproven")}
+{meta(when="12:40–13:00 ngày 19", who="Cả nhóm", write="<code>group-feedback-synthesis.md</code>", out="1 Next Change + Still Unproven")}
 <div class="cp-layout">
   <div class="stack">
     <table class="data data--compact">
@@ -922,12 +1022,12 @@ slide(
         "“Nếu chỉ được sửa một thứ trước vòng thử sau, sửa gì, và dữ kiện nào ủng hộ?”",
         "Một vòng feedback cho biết bước tiếp theo, không cho câu trả lời cuối.",
     ),
-    cp="7",
+    cp="8",
     minutes=20,
     label="Chặng 6b · Next Change",
 )
 
-# 14 ── Rubric ───────────────────────────────────────────────────────────
+# 16 ── Rubric ───────────────────────────────────────────────────────────
 slide(
     "Năm cổng chấm bài",
     """
@@ -949,10 +1049,10 @@ slide(
         "Bảng lấy nguyên từ mục “Bảng 5 Cổng Đánh Giá Chất Lượng Lab” của đề ngày 19.",
         "Đề không có điểm số từng cổng. Nếu giảng viên công bố thang điểm, cập nhật slide này trong <code>content/build_content.py</code>.",
     ),
-    done=7,
+    done=8,
 )
 
-# 15 ── AI rules ─────────────────────────────────────────────────────────
+# 17 ── AI rules ─────────────────────────────────────────────────────────
 slide(
     "Quy tắc dùng AI",
     """
@@ -985,10 +1085,10 @@ slide(
         "Mục 6 của README tóm tắt AI Support Log: công cụ, ai dùng, AI giúp khâu nào, nhóm sửa lỗi nào của AI.",
         "Dùng AI đóng vai người dùng để thử nháp thì được, nhưng không được ghi kết quả đó như phiên thử với người thật.",
     ),
-    done=7,
+    done=8,
 )
 
-# 16 ── Submit ───────────────────────────────────────────────────────────
+# 18 ── Submit ───────────────────────────────────────────────────────────
 slide(
     "Checklist nộp bài",
     """
@@ -1031,7 +1131,7 @@ slide(
         "Bài “Lab ngày 18” trên LMS chỉ là thông báo gộp, không nộp ở đó.",
         "Runbook cho học viên: codelab “Lab 18–19 — Human-Centered AI Design &amp; Prototype Interview” trên AI Codelabs (đang ở dạng draft).",
     ),
-    done=7,
+    done=8,
 )
 
 out = pathlib.Path(__file__).resolve().parent.parent / "app/src/slides/content.json"

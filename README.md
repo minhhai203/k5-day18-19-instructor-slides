@@ -8,7 +8,7 @@ https://minhhai203.github.io/k5-day18-19-instructor-slides/
 
 Link deck là công khai.
 
-**Chỉ có lớp sáng: 09:00 đến 13:00.** Không có lớp chiều, không có nút đổi ca. Hạn nộp: 23:59 ngày 3/12 (GMT+7).
+**Hai buổi lab: 11:00–13:00 ngày 18 và 11:00–13:00 ngày 19** (2 × 120 = 240 phút như đề). Không có ca chiều, không có nút đổi ca. Hạn nộp: 23:59 ngày 3/12 (GMT+7).
 
 Nguồn: bản xuất khoá `ai20k-cohort-5-l34-t1` ngày 2026-12-02 — ebook lab ngày 19 (Đề bài, Chặng 1–6, Quy tắc dùng AI, Nộp bài), slide ngày 18 (Design the Experiment, Human-centered AI Design) và slide Prototype Interview. Runbook học viên: AICodelabs `content/codelabs/day18-19-track1-prototype-interview.md`.
 
@@ -30,7 +30,7 @@ npm run build   # output: app/dist, base path /k5-day18-19-instructor-slides/
 
 ## Rail và timer
 
-Rail theo 6 chặng của đề; Chặng 6 tách hai node vì có hai timer: 6a thử A/B/C (60 phút), 6b tổng hợp Next Change (20 phút). Timer tự chạy khi mở slide chặng: 15 · 20 · 30 · 80 · 15 · 60 · 20 phút.
+Rail theo 6 chặng của đề, 8 node: Chặng 4 cắt qua hai ngày (4a: 55 phút cuối ngày 18, 4b: 25 phút đầu ngày 19), Chặng 6 có hai timer (6a thử 60 phút, 6b tổng hợp 20 phút). Ngày 18: 1 · 2 · 3 · 4a (15 · 20 · 30 · 55). Ngày 19: 4b · 5 · 6a · 6b (25 · 15 · 60 · 20). Slide "Hết ngày 18 → ngày 19" nằm giữa hai buổi.
 
 ## Phím tắt
 
